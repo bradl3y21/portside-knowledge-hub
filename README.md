@@ -20,6 +20,7 @@ repository does not grant those rights, so packs are excluded.
 - `tools/import_matlab_links.py` - link-only MATLAB metadata.
 - `tools/import_swift_stdlib.py` - Swift stdlib DocC crawler.
 - `tools/import_project_docs.py` - in-place project Markdown importer.
+- `tools/build-starter-packs.ps1` - build the curated DevDocs core set locally.
 - `tools/merge_packs.py` - merge packs with a source map.
 - `tools/audit_packs.py` - publication gate; fails on restricted packs.
 - `docs/PACK-LICENSES.md` - per-pack status and restricted list.
@@ -32,7 +33,16 @@ python tools\audit_packs.py
 python tools\audit_packs.py --fail-on-restricted
 ```
 
-The pack store defaults to `%LOCALAPPDATA%\llm-client\docs`. See
+Build the curated starter set (13 DevDocs packs, about 50 MB on disk) with:
+
+```powershell
+.\tools\build-starter-packs.ps1
+.\tools\build-starter-packs.ps1 -Out "D:\portside-docs"
+```
+
+The importer retries a slow pack, skips packs that are already built, and
+keeps going when one pack fails, so a rerun finishes the set incrementally. The
+pack store defaults to `%LOCALAPPDATA%\llm-client\docs`. See
 `docs/LANGUAGE-PACKS.md` for the exact importer commands.
 
 ## Publishing policy

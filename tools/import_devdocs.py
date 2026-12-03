@@ -16,6 +16,7 @@ import html
 import json
 import os
 import re
+import time
 import urllib.request
 from html.parser import HTMLParser
 from pathlib import Path
@@ -90,9 +91,16 @@ def text_of(fragment):
 
 
 def fetch_json(url):
-    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
-    with urllib.request.urlopen(req, timeout=120) as r:
-        return json.load(r)
+    last = None
+    for attempt in range(3):
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+            with urllib.request.urlopen(req, timeout=300) as r:
+                return json.load(r)
+        except Exception as error:                       # a slow pack: try again before giving up
+            last = error
+            time.sleep(2 + attempt * 3)
+    raise last
 
 
 def strip_html(value):
@@ -103,6 +111,10 @@ def import_set(meta, root):
     slug = meta["slug"]
     name = meta.get("name") or slug
     release = meta.get("release") or meta.get("version") or ""
+    out = root / f"devdocs-{slug}"
+    if (out / "manifest.json").is_file() and (out / "docs.jsonl").is_file():
+        print(f"  already built: {slug}")
+        return
     print(f"fetching {slug} ({name} {release}, {meta.get('db_size', 0)/1e6:.1f} MB)")
     index = fetch_json(DOC_URL.format(slug=slug, part="index"))
     db = fetch_json(DOC_URL.format(slug=slug, part="db"))
@@ -140,7 +152,6 @@ def import_set(meta, root):
     if not docs:
         print(f"  no docs for {slug}")
         return
-    out = root / f"devdocs-{slug}"
     out.mkdir(parents=True, exist_ok=True)
     with open(out / "docs.jsonl", "w", encoding="utf-8", newline="\n") as f:
         for d in docs:
@@ -176,12 +187,20 @@ def main():
     slugs = CORE if args.core else [s.strip() for s in args.slugs.split(",") if s.strip()]
     if not slugs:
         ap.error("pass --core or --slugs")
+    failed = 0
     for slug in slugs:
         meta = by_slug.get(slug)
         if not meta:
             print(f"unknown DevDocs slug: {slug}")
+            failed += 1
             continue
-        import_set(meta, root)
+        try:
+            import_set(meta, root)
+        except Exception as error:                       # one slow pack must not stop the core set
+            print(f"  failed {slug}: {error}")
+            failed += 1
+    if failed:
+        raise SystemExit(f"{failed} pack(s) failed; rerun to retry")
 
 
 if __name__ == "__main__":

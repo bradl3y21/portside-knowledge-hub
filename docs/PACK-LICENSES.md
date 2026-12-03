@@ -43,9 +43,9 @@ These packs must never be redistributed:
 | Status | Pack | Version | License | Source | Items | MiB |
 | --- | --- | --- | --- | --- | ---: | ---: |
 | VERIFY | `blender-5.2` | 5.2.2 | Blender documentation; see source | https://docs.blender.org/api/5.2/ | 2149 | 8.9 |
-| VERIFY | `blender-mcp-2.4` | 2.4.1 | MIT / GPL-3.0 addon; see source | C:/Users/magnu/AppData/Local/Temp/opencode/blender-mcp | 21 | 0.0 |
+| VERIFY | `blender-mcp-2.4` | 2.4.1 | MIT / GPL-3.0 addon; see source | %TEMP%/opencode/blender-mcp | 21 | 0.0 |
 | OK | `blender-modules-5.2` | 5.2.2 | Blender source (GPL); local use | C:\Program Files\Blender Foundation\Blender 5.2\5.2\scripts\modules | 180 | 0.4 |
-| VERIFY | `blender-skill` | 5.2 | see source | C:/Users/magnu/.claude/skills/blender | 303 | 0.3 |
+| VERIFY | `blender-skill` | 5.2 | see source | %USERPROFILE%/.claude/skills/blender | 303 | 0.3 |
 | OK | `cobol-gnucobol` | current | GFDL (GnuCOBOL docs) | https://gnucobol.sourceforge.io/ | 47 | 1.3 |
 | OK | `csharp-dotnet` | current | CC BY 4.0 (docs repository) | https://github.com/dotnet/docs | 24712 | 31.0 |
 | OK | `devdocs-angular` | 22.3.0 | Super-powered by Google &copy;2010&ndash;2025. Code licensed under an MIT-style License. Documentation licensed under CC BY 4.0. | https://devdocs.io/angular/ | 1249 | 4.7 |
@@ -94,10 +94,10 @@ These packs must never be redistributed:
 | OK | `powershell` | current | CC BY 4.0 (docs repository) | https://github.com/MicrosoftDocs/PowerShell-Docs | 23997 | 40.1 |
 | VERIFY | `quality-core` | current | mixed; see each source pack | multiple; see sources | 1947 | 6.6 |
 | VERIFY | `quality-web-design` | current | mixed; see each source pack | multiple; see sources | 2901 | 4.6 |
-| VERIFY | `raea-0.1.11` | 0.1.11 | raea docs; see source | C:/Users/magnu/.claude/skills/raea | 718 | 1.0 |
+| VERIFY | `raea-0.1.11` | 0.1.11 | raea docs; see source | %USERPROFILE%/.claude/skills/raea | 718 | 1.0 |
 | RESTRICTED | `roadside-picnic-private` | 1972 English edition | personal-use-only; do not redistribute | Purchased EPUB, personal reference only | 5 | 0.3 |
 | OK | `swift-book` | current | Apache-2.0 (see repository) | https://github.com/swiftlang/swift-book | 318 | 1.9 |
 | RESTRICTED | `swift-stdlib` | current | Apple documentation; local use | https://developer.apple.com/documentation/swift | 1210 | 1.1 |
-| RESTRICTED | `the-return` | working 2026-12-01 | private project; do not redistribute | C:/Users/magnu/Documents/raea/portside/projects/the-return/docs | 139 | 0.2 |
+| RESTRICTED | `the-return` | working 2026-12-01 | private project; do not redistribute | %USERPROFILE%/Documents/raea/portside/projects/the-return/docs | 139 | 0.2 |
 
 summary: MISSING=2, OK=43, RESTRICTED=5, VERIFY=7
