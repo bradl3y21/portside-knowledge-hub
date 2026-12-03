@@ -1,0 +1,9 @@
+﻿# Local generated packs and importer output
+.venv/
+__pycache__/
+*.pyc
+packs/
+site/
+*.zip
+*.moe
+*.moe.json
