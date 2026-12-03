@@ -1,4 +1,4 @@
-﻿Portside Knowledge Hub
+Portside Knowledge Hub
 ======================
 
 Tooling, manifests and the license audit for Portside's local documentation
